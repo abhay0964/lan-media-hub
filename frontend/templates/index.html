@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b10">
+  <title>LAN Media Hub</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-view="home" aria-label="LAN Media Hub home">
+        <span class="brand-mark">L<span>·</span></span>
+        <span class="brand-copy"><b>LAN</b><small>MEDIA HUB</small></span>
+      </a>
+      <nav class="navigation" aria-label="Main navigation">
+        <p class="nav-label">LIBRARY</p>
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span>Home</button>
+        <button class="nav-item" data-category="video"><span class="nav-icon">▻</span>Movies & Videos</button>
+        <button class="nav-item" data-category="audio"><span class="nav-icon">♫</span>Music</button>
+        <button class="nav-item" data-category="documents"><span class="nav-icon">▤</span>Documents</button>
+        <button class="nav-item" data-category="images"><span class="nav-icon">▧</span>Photos</button>
+        <button class="nav-item" data-category="archives"><span class="nav-icon">▣</span>Archives</button>
+        <button class="nav-item" data-view="all"><span class="nav-icon">▦</span>All files</button>
+        <button class="nav-item" data-view="added"><span class="nav-icon">✦</span>Recently added</button>
+        <p class="nav-label nav-gap">YOUR COLLECTION</p>
+        <button class="nav-item" data-view="recent"><span class="nav-icon">◷</span>Recently played</button>
+        <button class="nav-item" data-view="favorites"><span class="nav-icon">♡</span>Favorites</button>
+        <button class="nav-item" data-view="playlists"><span class="nav-icon">☷</span>Playlists</button>
+        <p class="nav-label nav-gap">SYSTEM</p>
+        <button class="nav-item" data-view="server"><span class="nav-icon">⌘</span>Server dashboard</button>
+        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span>Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-status"><span class="pulse"></span><span><b>Server online</b><small id="sidebarAddress">Checking connection…</small></span></div>
+        <button class="collapse-button" id="collapseSidebar" aria-label="Collapse sidebar">‹</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumbs"><span>LIBRARY</span><i>/</i><b id="pageTitle">Home</b></div>
+        <div class="top-actions">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search your library…" autocomplete="off"></label>
+          <button class="icon-button" id="linkTrigger" title="Add or stream a link" aria-label="Add or stream a link">↗</button>
+          <button class="icon-button" id="uploadTrigger" title="Upload media" aria-label="Upload media">＋</button>
+          <button class="avatar-button" id="serverShortcut" title="Server status">●</button>
+        </div>
+      </header>
+
+      <section class="page-content">
+        <section id="homeView" class="view active">
+          <div class="welcome-banner">
+            <div class="banner-glow"></div>
+            <div class="welcome-copy">
+              <span class="eyebrow"><span class="pulse"></span> YOUR PRIVATE MEDIA SPACE</span>
+              <h1>Everything you love.<br><em>All in one place.</em></h1>
+              <p>Your personal cinema, right here on your network.</p>
+              <button class="primary-button" id="browseButton"><span>Explore library</span><b>→</b></button>
+            </div>
+            <div class="welcome-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-disc">L<span>·</span></div><div class="art-star">✦</div></div>
+            <div class="banner-index">01 <span>/</span> 01</div>
+          </div>
+          <div class="stat-strip" id="homeStats"></div>
+          <section class="content-section" id="continueSection">
+            <div class="section-heading"><div><span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span><h2>Continue watching</h2></div><button class="text-button" data-view="recent">View history <span>→</span></button></div>
+            <div class="media-grid compact-grid" id="continueGrid"></div>
+          </section>
+          <section class="content-section">
+            <div class="section-heading"><div><span class="eyebrow">FRESH FROM YOUR LIBRARY</span><h2>Recently added</h2></div><button class="text-button" data-view="added">See everything <span>→</span></button></div>
+            <div class="media-grid" id="recentGrid"></div>
+          </section>
+          <section class="content-section">
+            <div class="section-heading"><div><span class="eyebrow">JUMP RIGHT IN</span><h2>Explore by category</h2></div></div>
+            <div class="category-grid">
+              <button class="category-tile tile-video" data-category="video"><span>▶</span><b>Movies & videos</b><small id="count-video">0 titles</small></button>
+              <button class="category-tile tile-audio" data-category="audio"><span>♫</span><b>Music</b><small id="count-audio">0 tracks</small></button>
+              <button class="category-tile tile-docs" data-category="documents"><span>▤</span><b>Documents</b><small id="count-documents">0 documents</small></button>
+              <button class="category-tile tile-photos" data-category="images"><span>▧</span><b>Photos</b><small id="count-images">0 photos</small></button>
+            </div>
+          </section>
+        </section>
+
+        <section id="libraryView" class="view">
+          <div class="library-heading"><div><span class="eyebrow" id="libraryEyebrow">YOUR COLLECTION</span><h1 id="libraryTitle">All files</h1><p id="libraryDescription">Every item in your personal media library.</p></div>
+            <div class="library-tools"><select id="sortSelect" aria-label="Sort library"><option value="newest">Recently added</option><option value="oldest">Oldest first</option><option value="name">Name A–Z</option><option value="largest">Largest first</option></select><button class="secondary-button" id="libraryUpload">＋ Add media</button></div>
+          </div>
+          <div id="playlistCreate" class="playlist-create" hidden><input id="playlistName" placeholder="Playlist name"><button class="primary-button" id="createPlaylist">Create playlist</button></div>
+          <div id="libraryMessage" class="empty-state" hidden></div>
+          <div class="media-grid" id="libraryGrid"></div>
+        </section>
+
+        <section id="serverView" class="view">
+          <div class="library-heading"><div><span class="eyebrow">YOUR HOME MEDIA SERVER</span><h1>Server dashboard</h1><p>Live status and connection information for this host.</p></div></div>
+          <div id="serverDashboard" class="dashboard-grid"></div>
+          <section class="content-section log-section"><div class="section-heading"><div><span class="eyebrow">DIAGNOSTICS</span><h2>Recent server logs</h2></div><button class="text-button" id="refreshLogs">Refresh logs ↻</button></div><pre id="logOutput">Loading logs…</pre></section>
+        </section>
+
+        <section id="settingsView" class="view">
+          <div class="library-heading"><div><span class="eyebrow">MAKE IT YOURS</span><h1>Settings</h1><p>Configure storage and your local network server.</p></div></div>
+          <div class="settings-card">
+            <h2>Server configuration</h2>
+            <label>Server port<input type="number" id="settingPort" min="1024" max="65535"></label>
+            <p class="field-note">Changing the port requires a restart. Use a port between 1024 and 65535.</p>
+            <label>Media storage directory<input type="text" id="settingStorage" spellcheck="false"></label>
+            <p class="field-note">This directory is used for future uploads. Existing media stays at its current location.</p>
+            <label class="autostart-setting"><input type="checkbox" id="settingAutostart"> Start LAN Media Hub when I sign in to Windows</label>
+            <p class="field-note">Adds or removes a launcher in your Windows Startup folder for the current user.</p>
+            <div class="settings-actions"><button class="primary-button" id="saveSettings">Save settings</button><button class="secondary-button" id="restartServer">Restart server</button></div>
+          </div>
+          <div class="settings-card danger-zone">
+            <span class="eyebrow">IRREVERSIBLE ACTIONS</span>
+            <h2>Delete media from the library</h2>
+            <p class="danger-description">Choose everything, a media section, or one file format. Selected files are removed from disk and their library history is cleared.</p>
+            <label>What should be deleted?
+              <select id="bulkDeleteScope">
+                <option value="all">All media and playlists — requires PIN</option>
+                <optgroup label="Whole sections">
+                  <option value="category:video">All movies &amp; videos</option>
+                  <option value="category:audio">All music &amp; audio</option>
+                  <option value="category:documents">All documents</option>
+                  <option value="category:images">All photos</option>
+                  <option value="category:archives">All ZIP archives</option>
+                </optgroup>
+                <optgroup label="Video formats">
+                  <option value="extension:.mp4">MP4 videos</option><option value="extension:.mkv">MKV videos</option>
+                  <option value="extension:.avi">AVI videos</option><option value="extension:.mov">MOV videos</option>
+                  <option value="extension:.webm">WEBM videos</option>
+                </optgroup>
+                <optgroup label="Audio formats">
+                  <option value="extension:.mp3">MP3 audio</option><option value="extension:.wav">WAV audio</option>
+                  <option value="extension:.aac">AAC audio</option><option value="extension:.flac">FLAC audio</option>
+                  <option value="extension:.ogg">OGG audio</option>
+                </optgroup>
+                <optgroup label="Documents, photos &amp; archives">
+                  <option value="extension:.pdf">PDF documents</option><option value="extension:.txt">TXT documents</option>
+                  <option value="extension:.jpg">JPG photos</option><option value="extension:.jpeg">JPEG photos</option>
+                  <option value="extension:.png">PNG photos</option><option value="extension:.webp">WEBP photos</option>
+                  <option value="extension:.zip">ZIP archives</option>
+                </optgroup>
+              </select>
+            </label>
+            <div class="bulk-delete-count" id="bulkDeleteCount" aria-live="polite">Checking library…</div>
+            <button class="danger-button" id="bulkDeleteButton">Delete selected media</button>
+            <p class="field-note">Deleting all media also clears playlists, favorites and playback history. Server settings are kept. PIN 1171 is a confirmation safeguard, not account security.</p>
+          </div>
+          <div class="settings-card safety-note"><span>⌑</span><div><h3>Private by design</h3><p>The server is intended for trusted devices on your home LAN. It does not expose itself to the public internet and currently has no user sign-in. Keep Windows Firewall enabled and do not forward this port on your router.</p></div></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="drop-overlay" id="dropOverlay"><div><span>＋</span><h2>Drop to add to your library</h2><p>Video, audio, documents, photos and ZIP files</p></div></div>
+  <input id="fileInput" type="file" multiple hidden accept=".mp4,.mkv,.avi,.mov,.webm,.mp3,.wav,.aac,.flac,.ogg,.pdf,.txt,.jpg,.jpeg,.png,.webp,.zip">
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <div class="modal-backdrop" id="linkModal" aria-hidden="true">
+    <div class="link-dialog">
+      <div class="player-top"><div><span class="eyebrow">REMOTE MEDIA</span><h2>Use a direct file link</h2></div><button class="close-button" data-close-link aria-label="Close link dialog">×</button></div>
+      <label class="link-label" for="remoteUrl">Public HTTP or HTTPS URL<input id="remoteUrl" type="url" placeholder="https://example.com/video.mp4" autocomplete="url"></label>
+      <p class="link-note">Download it into this server's library, or stream it without saving it. Use a direct link to a supported file; private-network addresses are blocked.</p>
+      <div class="link-actions"><button class="secondary-button" id="downloadRemote">Download to library</button><button class="primary-button" id="streamRemote">Stream without saving</button></div>
+      <div class="link-progress" id="linkProgress" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="playerModal" aria-hidden="true">
+    <div class="player-dialog">
+      <div class="player-top"><div><span class="eyebrow" id="playerCategory"></span><h2 id="playerTitle">Now playing</h2></div><div class="player-actions"><a class="player-download" id="playerDownload" href="#" download title="Download">↓</a><button class="close-button" data-close-player aria-label="Close player">×</button></div></div>
+      <div id="playerStage" class="player-stage"></div>
+      <div class="player-caption" id="playerCaption"></div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="imageModal" aria-hidden="true"><button class="close-button image-close" data-close-image aria-label="Close image">×</button><img id="imagePreview" alt=""></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>

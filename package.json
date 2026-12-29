@@ -1,0 +1,8 @@
+{
+  "name": "lan-media-hub-static-assets",
+  "private": true,
+  "description": "Build-time source for the locally bundled PDF.js viewer.",
+  "dependencies": {
+    "pdfjs-dist": "4.10.38"
+  }
+}
